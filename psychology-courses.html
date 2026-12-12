@@ -211,132 +211,227 @@
 </div>
 <main id="main">
 <style>
-.pc-hero{position:relative;overflow:hidden;padding:120px 5% 110px;color:#fff;background:radial-gradient(circle at 85% 15%,rgba(127,196,212,.35),transparent 40%),radial-gradient(circle at 10% 90%,rgba(242,158,142,.3),transparent 40%),linear-gradient(150deg,#062a30,#0b5f6d 60%,#0f7480)}
-.pc-hero-in{position:relative;z-index:1;max-width:1100px;margin:0 auto;text-align:center}
-.pc-hero .breadcrumb{justify-content:center}.pc-hero .breadcrumb,.pc-hero .breadcrumb a{color:rgba(255,255,255,.75)}
-.pc-kick{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#062a30;background:#f7c873;padding:7px 16px;border-radius:999px;margin-bottom:18px}
-.pc-kick svg{width:15px;height:15px}
-.pc-hero h1{font-size:clamp(2.6rem,6.6vw,4.8rem);line-height:1.03;color:#fff;margin:0 0 18px}
-.pc-hero h1 em{color:#f7c873}
-.pc-hero .lede{color:rgba(255,255,255,.86);max-width:680px;margin:0 auto 28px;font-size:1.08rem}
-.pc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 30px;max-width:900px;padding:0;list-style:none}
-.pc-chips a{display:inline-block;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;transition:background .2s}
-.pc-chips a:hover{background:rgba(255,255,255,.24)}
+.pc-hero{position:relative;overflow:hidden;padding:110px 5% 120px;color:#fff;background:linear-gradient(135deg,#052328,#0b5f6d 55%,#11808c);background-size:200% 200%;animation:pcBg 14s ease infinite}
+@keyframes pcBg{50%{background-position:100% 100%}}
+.pc-blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:pcFloat 9s ease-in-out infinite}
+.pc-blob.b1{width:260px;height:260px;background:radial-gradient(circle,#f29e8e,transparent 70%);left:-60px;top:60px}
+.pc-blob.b2{width:320px;height:320px;background:radial-gradient(circle,#7fc4d4,transparent 70%);right:-80px;top:-40px;animation-delay:-3s}
+.pc-blob.b3{width:200px;height:200px;background:radial-gradient(circle,#f7c873,transparent 70%);right:18%;bottom:-60px;animation-delay:-6s}
+@keyframes pcFloat{50%{transform:translate(20px,-25px) scale(1.08)}}
+.pc-hero-in{position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center}
+.pc-hero .breadcrumb{justify-content:center}.pc-hero .breadcrumb,.pc-hero .breadcrumb a{color:rgba(255,255,255,.75)}.pc-hero .breadcrumb [aria-current]{color:#f7c873}
+.pc-kick{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#062a30;background:#f7c873;padding:8px 18px;border-radius:999px;margin-bottom:20px;animation:pcPulse 2.4s ease-in-out infinite}
+@keyframes pcPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,200,115,.6)}50%{box-shadow:0 0 0 12px rgba(247,200,115,0)}}
+.pc-hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;color:#fff;margin:0 0 18px}.pc-hero h1 em{color:#f7c873}
+.pc-rot{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:600;margin:0 0 14px;min-height:1.5em}
+.pc-rot b{color:#f7c873;border-right:3px solid #f7c873;padding-right:4px;animation:pcCaret 1s step-end infinite}
+@keyframes pcCaret{50%{border-color:transparent}}
+.pc-hero .lede{color:rgba(255,255,255,.88);max-width:640px;margin:0 auto 28px;font-size:1.08rem}
 .pc-hero .ph-actions{justify-content:center}
-.pc-hero .breadcrumb [aria-current]{color:#f7c873}
-.pc-hero .btn-secondary{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}.pc-hero .btn-secondary:hover{background:rgba(255,255,255,.12);color:#fff}
-.btn-gold{display:inline-flex;align-items:center;gap:9px;background:#f7c873;color:#062a30;padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
-.btn-gold:hover{background:#ffd98f;transform:translateY(-2px)}.btn-gold svg{width:18px;height:18px}
-.pc-who-badge{display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:#fff;color:#062a30;border-radius:18px;padding:12px 20px;box-shadow:0 18px 40px rgba(0,0,0,.2);text-align:left}
-.pc-who-badge b{font-family:'Young Serif',serif;font-size:1.5rem;color:#0b5f6d}.pc-who-badge span{font-size:.88rem;font-weight:600;line-height:1.3}
-.pc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;max-width:1150px;margin:0 auto}
-.pc-card{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-top:6px solid var(--pc);border-radius:24px;padding:26px;box-shadow:0 14px 36px rgba(30,45,40,.08);transition:transform .25s,box-shadow .25s;scroll-margin-top:100px}
+.btn-gold{display:inline-flex;align-items:center;gap:9px;background:#f7c873;color:#062a30;padding:16px 30px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .2s,background .2s;box-shadow:0 10px 30px rgba(247,200,115,.35)}
+.btn-gold:hover{background:#ffd98f;transform:translateY(-3px)}.btn-gold svg{width:18px;height:18px}
+.btn-ghostw{display:inline-flex;align-items:center;gap:9px;color:#fff;border:1.5px solid rgba(255,255,255,.6);padding:15px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-ghostw:hover{background:rgba(255,255,255,.12)}.btn-ghostw svg{width:18px;height:18px}
+.pc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:44px auto 0}
+.pc-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px 10px;backdrop-filter:blur(4px)}
+.pc-stats b{display:block;font-family:'Young Serif',serif;font-size:2rem;color:#f7c873;line-height:1.1}.pc-stats span{font-size:.86rem;opacity:.9}
+.pc-tick{overflow:hidden;background:#f7c873;color:#062a30;padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.05rem}
+.pc-tick-in{display:inline-flex;gap:28px;animation:pcTick 30s linear infinite}.pc-tick i{font-style:normal;opacity:.6}
+@keyframes pcTick{to{transform:translateX(-50%)}}
+.pc-quiz{max-width:900px;margin:0 auto;display:grid;gap:12px}
+.pc-quiz button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;font-size:1.02rem;font-weight:600;color:var(--dark);background:var(--card);border:2px solid var(--border);border-left:8px solid var(--pc);border-radius:16px;padding:18px 22px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pc-quiz button:hover,.pc-quiz button:focus-visible{transform:translateX(6px);border-color:var(--pc);box-shadow:0 10px 26px rgba(30,45,40,.1)}
+.pc-quiz button b{color:var(--pc);white-space:nowrap}
+.pc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;max-width:1180px;margin:0 auto}
+.pc-card{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:26px;overflow:hidden;box-shadow:0 14px 36px rgba(30,45,40,.08);transition:transform .3s,box-shadow .3s;scroll-margin-top:110px}
 .pc-card:nth-child(4){grid-column:2 / span 2}.pc-card:nth-child(5){grid-column:4 / span 2}
-.pc-card:hover{transform:translateY(-5px);box-shadow:0 22px 50px rgba(30,45,40,.14)}
-.pc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.pc-num{font-family:'Young Serif',serif;font-size:2.4rem;line-height:1;color:var(--pc);opacity:.9}
-.pc-ic{width:52px;height:52px;border-radius:16px;background:var(--pcbg);display:flex;align-items:center;justify-content:center}
-.pc-ic svg{width:26px;height:26px;color:var(--pc)}
-.pc-tag{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pc)}
-.pc-card h3{font-size:1.45rem;line-height:1.15;margin:6px 0 10px}
-.pc-card p{color:var(--gray);margin:0 0 14px;font-size:.94rem}
-.pc-card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:7px;font-size:.9rem}
-.pc-card li{position:relative;padding-left:24px}
-.pc-card li::before{content:'✓';position:absolute;left:0;color:var(--pc);font-weight:700}
-.pc-buy{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pc);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:filter .2s,transform .2s}
-.pc-buy:hover{filter:brightness(1.1);transform:translateY(-2px)}.pc-buy svg{width:18px;height:18px}
-.pc-how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:0 auto;counter-reset:s}
-.pc-how div{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}
-.pc-how div::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#0b5f6d;color:#fff;font-family:'Young Serif',serif;font-size:1.2rem;margin-bottom:12px}
-.pc-how h3{font-size:1.1rem;margin:0 0 6px}.pc-how p{margin:0;color:var(--gray);font-size:.9rem}
-@media(max-width:980px){.pc-grid{grid-template-columns:1fr 1fr}.pc-card,.pc-card:nth-child(4),.pc-card:nth-child(5){grid-column:auto}.pc-card:nth-child(5){grid-column:1 / -1;max-width:520px;justify-self:center;width:100%}}
-@media(max-width:640px){.pc-hero{padding:86px 16px 60px}.pc-grid{grid-template-columns:1fr}.pc-card:nth-child(5){max-width:none}.pc-how{grid-template-columns:1fr}.pc-chips a{font-size:.82rem;padding:7px 12px}}
-html[data-theme="dark"] .pc-who-badge{background:#0e2226;color:#e8f6f6}html[data-theme="dark"] .pc-who-badge b{color:#f7c873}
+.pc-card:hover{transform:translateY(-8px);box-shadow:0 26px 60px rgba(30,45,40,.16)}
+.pc-card.pc-hit{animation:pcHit 1.6s ease}
+@keyframes pcHit{0%,100%{box-shadow:0 14px 36px rgba(30,45,40,.08)}30%,60%{box-shadow:0 0 0 6px var(--pc),0 26px 60px rgba(30,45,40,.2)}}
+.pc-head{position:relative;background:var(--pc);color:#fff;padding:26px 24px 22px;overflow:hidden}
+.pc-head::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12);right:-40px;top:-60px;transition:transform .5s}
+.pc-card:hover .pc-head::after{transform:scale(1.5)}
+.pc-num{position:absolute;right:22px;top:16px;font-family:'Young Serif',serif;font-size:3.4rem;line-height:1;opacity:.22}
+.pc-ic{width:56px;height:56px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px;transition:transform .4s}
+.pc-card:hover .pc-ic{transform:rotate(-8deg) scale(1.1)}
+.pc-ic svg{width:28px;height:28px;color:var(--pc)}
+.pc-head small{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.pc-head small.pc-who{display:inline-block;background:#f7c873;color:#062a30;opacity:1;padding:4px 10px;border-radius:999px}
+.pc-head h3{color:#fff;font-size:1.5rem;line-height:1.15;margin:6px 0 0;position:relative;z-index:1}.pc-head h3 em{font-style:normal;opacity:.85}
+.pc-ribbon{position:absolute;z-index:2;top:16px;right:-38px;transform:rotate(35deg);background:#f7c873;color:#062a30;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:6px 42px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.pc-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.pc-one{background:var(--pcbg);color:#1b2822;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:.95rem}
+.pc-one b{color:var(--pc)}
+.pc-body h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin:0 0 8px}
+.pc-body ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;font-size:.93rem}
+.pc-body li{position:relative;padding-left:28px}
+.pc-body li::before{content:'✓';position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:var(--pc);color:#fff;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.pc-tags span{font-size:.8rem;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--pcbg);color:#1b2822}
+.pc-buy{position:relative;overflow:hidden;margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--pc);color:#fff;padding:15px 20px;border-radius:999px;font-weight:700;font-size:1.02rem;text-decoration:none;transition:transform .2s,filter .2s}
+.pc-buy::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:pcShine 3.5s ease-in-out infinite}
+@keyframes pcShine{0%,60%{left:-60%}100%{left:130%}}
+.pc-buy:hover{filter:brightness(1.1);transform:scale(1.03)}.pc-buy svg{width:20px;height:20px}
+.pc-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto}
+.pc-steps::before{content:'';position:absolute;top:38px;left:16%;right:16%;height:4px;background:repeating-linear-gradient(90deg,#0f7f8c 0 14px,transparent 14px 24px);background-size:24px 4px;animation:pcDash 1s linear infinite}
+@keyframes pcDash{to{background-position:24px 0}}
+.pc-steps div{position:relative;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:24px 20px}
+.pc-steps .n{width:58px;height:58px;margin:-52px auto 12px;border-radius:50%;background:#0b5f6d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 0 0 8px var(--white)}
+.pc-steps div:nth-child(2) .n{background:#25a35a}.pc-steps div:nth-child(3) .n{background:#e0673c}
+.pc-steps h3{font-size:1.2rem;margin:0 0 6px}.pc-steps p{margin:0;color:var(--gray);font-size:.94rem}
+.pc-faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+.pc-faq details{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:0 20px}
+.pc-faq summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.pc-faq summary::-webkit-details-marker{display:none}
+.pc-faq summary::after{content:'+';font-size:1.4rem;line-height:1;color:#0f7f8c;transition:transform .25s}
+.pc-faq details[open] summary::after{transform:rotate(45deg)}
+.pc-faq p{margin:0 0 18px;color:var(--gray)}
+.pc-rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.pc-rv.on{opacity:1;transform:none}
+.pc-grid .pc-rv:nth-child(2){transition-delay:.1s}.pc-grid .pc-rv:nth-child(3){transition-delay:.2s}
+.pc-grid .pc-rv.on:hover{transform:translateY(-8px)}
+@media(max-width:980px){.pc-grid{grid-template-columns:1fr 1fr}.pc-card,.pc-card:nth-child(4),.pc-card:nth-child(5){grid-column:auto}.pc-card:nth-child(5){grid-column:1 / -1;max-width:540px;justify-self:center;width:100%}}
+@media(max-width:700px){.pc-hero{padding:84px 16px 64px}.pc-stats{grid-template-columns:1fr 1fr}.pc-grid{grid-template-columns:1fr}.pc-card:nth-child(5){max-width:none}
+ .pc-steps{grid-template-columns:1fr;gap:44px}.pc-steps::before{display:none}.pc-quiz button{flex-direction:column;align-items:flex-start;gap:6px;font-size:.95rem}}
+@media(max-width:560px){.pc-hero{padding:70px 16px 34px}.pc-hero .breadcrumb{display:none}.pc-kick{font-size:.68rem;padding:6px 14px;margin-bottom:14px}
+ .pc-hero h1{font-size:2.3rem;margin-bottom:10px}.pc-rot{font-size:1.05rem;margin-bottom:10px}.pc-hero .lede{font-size:.94rem;margin-bottom:18px}
+ .pc-hero .ph-actions{flex-wrap:nowrap;gap:8px}.btn-gold,.btn-ghostw{padding:12px 14px;font-size:.9rem;flex:1;justify-content:center}.btn-gold svg,.btn-ghostw svg{display:none}
+ .pc-stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px}.pc-stats div{padding:8px 4px;border-radius:12px}.pc-stats b{font-size:1.05rem}.pc-stats span{display:block;font-size:.64rem;line-height:1.25}
+ .pc-tick{padding:10px 0;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.pc-hero,.pc-blob,.pc-kick,.pc-tick-in,.pc-buy::after,.pc-steps::before,.pc-rot b{animation:none!important}.pc-rv{opacity:1;transform:none;transition:none}}
+html[data-theme="dark"] .pc-one,html[data-theme="dark"] .pc-tags span{background:rgba(255,255,255,.07);color:inherit}
 </style>
 
 <header class="pc-hero">
+  <span class="pc-blob b1" aria-hidden="true"></span><span class="pc-blob b2" aria-hidden="true"></span><span class="pc-blob b3" aria-hidden="true"></span>
   <div class="pc-hero-in">
     <ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/courses">Courses</a></li><li aria-current="page">Psychology Courses</li></ol>
-    <div class="pc-kick"><svg><use href="assets/sprite.svg#i-grad"/></svg> Now available to buy</div>
-    <h1>Psychology <em>Courses</em></h1>
-    <p class="lede">Five professional courses from the MindCare clinical team, from Psychological First Aid built on the World Health Organization's own material to Cognitive Behavioral Therapy. Buy any course and start learning.</p>
-    <ul class="pc-chips"><li><a href="#pfa">Psychological First Aid (PFA)</a></li><li><a href="#crisis">Crisis Intervention in Psychology</a></li><li><a href="#applied">Applied Psychology</a></li><li><a href="#counselling">Counselling Psychology</a></li><li><a href="#cbt">Cognitive Behavioral Therapy (CBT)</a></li></ul>
+    <div class="pc-kick"><svg width="15" height="15"><use href="assets/sprite.svg#i-grad"/></svg> New · Buy now</div>
+    <h1>Learn Psychology.<br><em>Help People.</em></h1>
+    <p class="pc-rot" aria-live="off">Learn how to <b id="pcRot" data-words="help in an emergency|understand the mind|listen like a counsellor|change negative thoughts|support someone in crisis">help in an emergency</b></p>
+    <p class="lede">5 easy-to-follow courses from the MindCare team. Pick a course, message us on WhatsApp, and start learning. No confusing steps.</p>
     <div class="ph-actions">
-      <a href="#courses" class="btn-gold"><svg><use href="assets/sprite.svg#i-book"/></svg> See all 5 courses</a>
-      <a href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fees%20and%20enrolment%20details." target="_blank" rel="noopener" class="btn-secondary">Ask about fees →</a>
+      <a href="#courses" class="btn-gold"><svg><use href="assets/sprite.svg#i-book"/></svg> See the 5 courses</a>
+      <a href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fees%20and%20enrolment%20details." target="_blank" rel="noopener" class="btn-ghostw"><svg><use href="assets/sprite.svg#i-wa"/></svg> Ask about fees</a>
     </div>
-    <div class="pc-who-badge"><b>WHO</b><span>Psychological First Aid course<br>includes all WHO material</span></div>
+    <div class="pc-stats">
+      <div><b>5</b><span>courses to choose from</span></div>
+      <div><b>WHO</b><span>material in the PFA course</span></div>
+      <div><b>1 tap</b><span>to buy on WhatsApp</span></div>
+      <div><b>MindCare</b><span>psychologists behind it</span></div>
+    </div>
   </div>
 </header>
 
-<section id="courses">
+<div class="pc-tick" aria-hidden="true"><div class="pc-tick-in"><span>Psychological First Aid</span><i>✦</i><span>Crisis Intervention in Psychology</span><i>✦</i><span>Applied Psychology</span><i>✦</i><span>Counselling Psychology</span><i>✦</i><span>Cognitive Behavioral Therapy</span><i>✦</i><span>Psychological First Aid</span><i>✦</i><span>Crisis Intervention in Psychology</span><i>✦</i><span>Applied Psychology</span><i>✦</i><span>Counselling Psychology</span><i>✦</i><span>Cognitive Behavioral Therapy</span><i>✦</i></div></div>
+
+<section>
   <div class="section-inner">
-    <div class="section-header centered fade-up"><span class="section-tag">Courses You Can Buy</span><h2 class="section-title">Choose your course</h2><p class="section-sub">Each course is sold on its own. Tap “Buy this course” and our team will send you the fee and enrolment details on WhatsApp.</p></div>
+    <div class="section-header centered fade-up"><span class="section-tag">Not Sure Where To Start?</span><h2 class="section-title">Which course is right for me?</h2><p class="section-sub">Tap the sentence that sounds most like you. We'll take you to your course.</p></div>
+    <div class="pc-quiz"><button type="button" data-go="pfa" style="--pc:#e0673c"><span>I want to help people in an emergency</span><b>PFA →</b></button><button type="button" data-go="crisis" style="--pc:#c2416b"><span>I want to know what to do when someone is in crisis</span><b>Crisis →</b></button><button type="button" data-go="applied" style="--pc:#2a73ad"><span>I want to understand how the mind works in real life</span><b>Applied →</b></button><button type="button" data-go="counselling" style="--pc:#2a8a5f"><span>I want to become a better listener and counsellor</span><b>Counselling →</b></button><button type="button" data-go="cbt" style="--pc:#0f7f8c"><span>I want to learn how to change negative thinking</span><b>CBT →</b></button></div>
+  </div>
+</section>
+
+<section id="courses" class="bg-off">
+  <div class="section-inner">
+    <div class="section-header centered fade-up"><span class="section-tag">Courses You Can Buy</span><h2 class="section-title">Choose your course</h2><p class="section-sub">Each course is sold on its own. Tap <b>Buy this course</b> and we'll send you the fee and details on WhatsApp.</p></div>
     <div class="pc-grid">
-      <article class="pc-card fade-up" id="pfa" style="--pc:#d2643a;--pcbg:#fde4dd">
-        <div class="pc-top"><span class="pc-num">01</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-heart-hands"/></svg></span></div>
-        <small class="pc-tag">WHO material</small>
-        <h3>Psychological First Aid (PFA)</h3>
-        <p>How to support people in the first hours and days after a crisis, disaster or loss, using the World Health Organization's Psychological First Aid material in full.</p>
-        <ul><li>The WHO Look, Listen, Link action principles</li><li>Supporting people in acute distress safely</li><li>Caring for yourself as a helper</li><li>Complete WHO PFA course material</li></ul>
-        <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Psychological%20First%20Aid%20%28PFA%29%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
-      </article>
-      <article class="pc-card fade-up" id="crisis" style="--pc:#b9456a;--pcbg:#fde8ee">
-        <div class="pc-top"><span class="pc-num">02</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-shield"/></svg></span></div>
-        <small class="pc-tag">Crisis skills</small>
-        <h3>Crisis Intervention in Psychology</h3>
-        <p>Assess risk, de-escalate and stabilise a person in crisis, then connect them to the right ongoing care.</p>
-        <ul><li>Crisis models and risk assessment</li><li>De-escalation and safety planning</li><li>Suicide and self-harm awareness</li><li>Referral and follow-up</li></ul>
-        <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Crisis%20Intervention%20in%20Psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
-      </article>
-      <article class="pc-card fade-up" id="applied" style="--pc:#2a73ad;--pcbg:#e3f1fb">
-        <div class="pc-top"><span class="pc-num">03</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-brain"/></svg></span></div>
-        <small class="pc-tag">Foundations</small>
-        <h3>Applied Psychology</h3>
-        <p>Psychology put to work in everyday settings: schools, workplaces, families, health and the community.</p>
-        <ul><li>Core theories, applied to real cases</li><li>Educational, organisational and health psychology</li><li>Behaviour, motivation and change</li><li>Case studies from practice</li></ul>
-        <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Applied%20Psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
-      </article>
-      <article class="pc-card fade-up" id="counselling" style="--pc:#2a7f59;--pcbg:#e2f5ee">
-        <div class="pc-top"><span class="pc-num">04</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-handshake"/></svg></span></div>
-        <small class="pc-tag">Practice</small>
-        <h3>Counselling Psychology</h3>
-        <p>The counselling relationship from first session to ending: listening, structuring sessions and ethical practice.</p>
-        <ul><li>Core counselling skills and active listening</li><li>Building the therapeutic alliance</li><li>Session structure and case notes</li><li>Ethics and boundaries</li></ul>
-        <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Counselling%20Psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
-      </article>
-      <article class="pc-card fade-up" id="cbt" style="--pc:#0f7480;--pcbg:#e8f9fb">
-        <div class="pc-top"><span class="pc-num">05</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-cycle"/></svg></span></div>
-        <small class="pc-tag">Therapy method</small>
-        <h3>Cognitive Behavioral Therapy (CBT)</h3>
-        <p>The most widely researched talking therapy: how thoughts, feelings and behaviour connect, and how to change them.</p>
-        <ul><li>The CBT model and case formulation</li><li>Identifying and challenging thoughts</li><li>Behavioural activation and exposure</li><li>Worksheets and homework tasks</li></ul>
-        <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Cognitive%20Behavioral%20Therapy%20%28CBT%29%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
-      </article>
+<article class="pc-card pc-rv" id="pfa" style="--pc:#e0673c;--pcbg:#fff1ea">
+  <div class="pc-head"><span class="pc-num">01</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-heart-hands"/></svg></span><small class="pc-who">✓ Official WHO material</small><h3>Psychological First Aid <em>(PFA)</em></h3></div>
+  <div class="pc-body">
+    <p class="pc-one"><b>In simple words:</b> Learn how to calmly help someone in the first hours after a shock, accident, disaster or loss.</p>
+    <h4>You will learn</h4><ul><li>How to stay calm and make the person feel safe</li><li>What to say, and what not to say</li><li>The WHO steps: Look, Listen, Link</li><li>How to look after yourself as a helper</li></ul>
+    <h4>Good for</h4><div class="pc-tags"><span>Anyone</span><span>Teachers</span><span>Volunteers</span><span>Health workers</span></div>
+    <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Psychological%20First%20Aid%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
+  </div>
+</article>
+<article class="pc-card pc-rv" id="crisis" style="--pc:#c2416b;--pcbg:#fdecf1">
+  <div class="pc-head"><span class="pc-num">02</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-shield"/></svg></span><small>Crisis skills</small><h3>Crisis Intervention in Psychology</h3></div>
+  <div class="pc-body">
+    <p class="pc-one"><b>In simple words:</b> Learn what to do when someone is in serious emotional crisis, step by step, so they stay safe.</p>
+    <h4>You will learn</h4><ul><li>How to spot warning signs</li><li>How to calm a tense situation</li><li>How to make a simple safety plan</li><li>When and where to refer for more help</li></ul>
+    <h4>Good for</h4><div class="pc-tags"><span>Psychology students</span><span>Counsellors</span><span>HR & teachers</span></div>
+    <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Crisis%20Intervention%20in%20Psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
+  </div>
+</article>
+<article class="pc-card pc-rv" id="applied" style="--pc:#2a73ad;--pcbg:#e7f2fc">
+  <div class="pc-head"><span class="pc-num">03</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-brain"/></svg></span><small>Foundations</small><h3>Applied Psychology</h3></div>
+  <div class="pc-body">
+    <p class="pc-one"><b>In simple words:</b> See how psychology works in real life: at home, at school, at work and in health.</p>
+    <h4>You will learn</h4><ul><li>Big psychology ideas, explained simply</li><li>Psychology in schools, offices and hospitals</li><li>Why people behave the way they do</li><li>Real-life case examples</li></ul>
+    <h4>Good for</h4><div class="pc-tags"><span>Beginners</span><span>Students</span><span>Curious minds</span></div>
+    <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Applied%20Psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
+  </div>
+</article>
+<article class="pc-card pc-rv" id="counselling" style="--pc:#2a8a5f;--pcbg:#e6f6ee">
+  <div class="pc-head"><span class="pc-num">04</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-handshake"/></svg></span><small>Practice</small><h3>Counselling Psychology</h3></div>
+  <div class="pc-body">
+    <p class="pc-one"><b>In simple words:</b> Learn how counsellors listen, build trust and guide a session, from the first meeting to the last.</p>
+    <h4>You will learn</h4><ul><li>How to really listen</li><li>How to build trust with a client</li><li>How to run a session</li><li>Ethics: doing it the right way</li></ul>
+    <h4>Good for</h4><div class="pc-tags"><span>Psychology students</span><span>New counsellors</span><span>Helping professions</span></div>
+    <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Counselling%20Psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
+  </div>
+</article>
+<article class="pc-card pc-rv" id="cbt" style="--pc:#0f7f8c;--pcbg:#e6f8f9">
+  <div class="pc-head"><span class="pc-num">05</span><span class="pc-ic"><svg><use href="assets/sprite.svg#i-cycle"/></svg></span><small>Therapy method</small><h3>Cognitive Behavioral Therapy <em>(CBT)</em></h3></div>
+  <div class="pc-body">
+    <p class="pc-one"><b>In simple words:</b> Learn the most researched talking therapy: how thoughts, feelings and actions are linked, and how to change them.</p>
+    <h4>You will learn</h4><ul><li>The CBT triangle: think, feel, do</li><li>How to catch and change negative thoughts</li><li>Small action steps that lift mood</li><li>Ready-to-use worksheets</li></ul>
+    <h4>Good for</h4><div class="pc-tags"><span>Psychology students</span><span>Therapists</span><span>Self-learners</span></div>
+    <a class="pc-buy" href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20the%20Cognitive%20Behavioral%20Therapy%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fee%20and%20enrolment%20details." target="_blank" rel="noopener"><svg><use href="assets/sprite.svg#i-wa"/></svg> Buy this course</a>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-header centered fade-up"><span class="section-tag">How To Buy</span><h2 class="section-title">As easy as 1, 2, 3</h2></div>
+    <div class="pc-steps" style="margin-top:60px">
+      <div class="pc-rv"><span class="n">1</span><h3>Pick a course</h3><p>Choose one course, or more than one.</p></div>
+      <div class="pc-rv"><span class="n">2</span><h3>Tap “Buy”</h3><p>WhatsApp opens with your message already written. Just press send.</p></div>
+      <div class="pc-rv"><span class="n">3</span><h3>Pay &amp; start</h3><p>We send the fee and payment details, then your course access and material.</p></div>
     </div>
   </div>
 </section>
 
 <section class="bg-off">
   <div class="section-inner">
-    <div class="section-header centered fade-up"><span class="section-tag">How To Buy</span><h2 class="section-title">Three steps to enrol</h2></div>
-    <div class="pc-how">
-      <div class="fade-up"><h3>Pick a course</h3><p>Choose one course, or several, from the five above.</p></div>
-      <div class="fade-up"><h3>Message us</h3><p>Tap “Buy this course”. WhatsApp opens with your message ready to send.</p></div>
-      <div class="fade-up"><h3>Pay and start</h3><p>We share the fee and payment details, then send your course access and material.</p></div>
+    <div class="section-header centered fade-up"><span class="section-tag">Quick Answers</span><h2 class="section-title">Questions people ask</h2></div>
+    <div class="pc-faq">
+      <details><summary>How do I buy a course?</summary><p>Tap “Buy this course” on the course you want. WhatsApp opens with a message ready. Send it, and our team replies with the fee and payment details.</p></details>
+      <details><summary>Can I buy more than one course?</summary><p>Yes. Just tell us on WhatsApp which courses you want.</p></details>
+      <details><summary>What is special about the PFA course?</summary><p>The Psychological First Aid course uses all of the World Health Organization (WHO) Psychological First Aid material.</p></details>
+      <details><summary>I'm not sure which course fits me.</summary><p>Use “Which course is right for me?” above, or message us and a real person from our team will help you choose.</p></details>
     </div>
   </div>
 </section>
 
 <section class="cta-band" aria-label="Contact us">
   <div class="cta-band-inner fade-up">
-    <div><h2>Questions about a course?</h2><p>Message us on WhatsApp and a real person from our team will answer.</p></div>
+    <div><h2>Ready to start learning?</h2><p>Message us on WhatsApp and a real person from our team will answer.</p></div>
     <div class="cta-band-btns">
       <a href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fees%20and%20enrolment%20details." target="_blank" rel="noopener" class="btn-white wa"><svg width="18" height="18"><use href="assets/sprite.svg#i-wa"/></svg> WhatsApp Us</a>
       <a href="tel:+92-327-2337631" class="btn-white">Call +92 327 2337631</a>
     </div>
   </div>
 </section>
+<script>
+(function(){
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('.pc-rv');
+if(!('IntersectionObserver' in window)||rm){els.forEach(function(e){e.classList.add('on')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+var r=document.getElementById('pcRot');
+if(r&&!rm){var w=r.dataset.words.split('|'),i=0,c=w[0].length,del=true;
+(function t(){var s=w[i];if(del){c--;if(c<=0){del=false;i=(i+1)%w.length}}else{c++;if(c>=w[i].length){del=true;r.textContent=w[i];return setTimeout(t,1800)}}
+r.textContent=w[i].slice(0,Math.max(c,0))||'\u00a0';setTimeout(t,del?35:70)})();setTimeout(function(){},0)}
+document.querySelectorAll('.pc-quiz button').forEach(function(b){b.addEventListener('click',function(){
+var c=document.getElementById(b.dataset.go);if(!c)return;c.classList.add('on');c.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});
+c.classList.remove('pc-hit');void c.offsetWidth;c.classList.add('pc-hit')})});
+})();
+</script>
 </main>
 <footer>
   <div class="footer-grid">
