@@ -211,33 +211,6 @@
 </div>
 <main id="main">
 <style>
-.pc-hero{position:relative;overflow:hidden;padding:110px 5% 120px;color:#fff;background:linear-gradient(135deg,#052328,#0b5f6d 55%,#11808c);background-size:200% 200%;animation:pcBg 14s ease infinite}
-@keyframes pcBg{50%{background-position:100% 100%}}
-.pc-blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:pcFloat 9s ease-in-out infinite}
-.pc-blob.b1{width:260px;height:260px;background:radial-gradient(circle,#f29e8e,transparent 70%);left:-60px;top:60px}
-.pc-blob.b2{width:320px;height:320px;background:radial-gradient(circle,#7fc4d4,transparent 70%);right:-80px;top:-40px;animation-delay:-3s}
-.pc-blob.b3{width:200px;height:200px;background:radial-gradient(circle,#f7c873,transparent 70%);right:18%;bottom:-60px;animation-delay:-6s}
-@keyframes pcFloat{50%{transform:translate(20px,-25px) scale(1.08)}}
-.pc-hero-in{position:relative;z-index:1;max-width:1000px;margin:0 auto;text-align:center}
-.pc-hero .breadcrumb{justify-content:center}.pc-hero .breadcrumb,.pc-hero .breadcrumb a{color:rgba(255,255,255,.75)}.pc-hero .breadcrumb [aria-current]{color:#f7c873}
-.pc-kick{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#062a30;background:#f7c873;padding:8px 18px;border-radius:999px;margin-bottom:20px;animation:pcPulse 2.4s ease-in-out infinite}
-@keyframes pcPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,200,115,.6)}50%{box-shadow:0 0 0 12px rgba(247,200,115,0)}}
-.pc-hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;color:#fff;margin:0 0 18px}.pc-hero h1 em{color:#f7c873}
-.pc-rot{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:600;margin:0 0 14px;min-height:1.5em}
-.pc-rot b{color:#f7c873;border-right:3px solid #f7c873;padding-right:4px;animation:pcCaret 1s step-end infinite}
-@keyframes pcCaret{50%{border-color:transparent}}
-.pc-hero .lede{color:rgba(255,255,255,.88);max-width:640px;margin:0 auto 28px;font-size:1.08rem}
-.pc-hero .ph-actions{justify-content:center}
-.btn-gold{display:inline-flex;align-items:center;gap:9px;background:#f7c873;color:#062a30;padding:16px 30px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .2s,background .2s;box-shadow:0 10px 30px rgba(247,200,115,.35)}
-.btn-gold:hover{background:#ffd98f;transform:translateY(-3px)}.btn-gold svg{width:18px;height:18px}
-.btn-ghostw{display:inline-flex;align-items:center;gap:9px;color:#fff;border:1.5px solid rgba(255,255,255,.6);padding:15px 26px;border-radius:999px;font-weight:600;text-decoration:none;transition:background .2s}
-.btn-ghostw:hover{background:rgba(255,255,255,.12)}.btn-ghostw svg{width:18px;height:18px}
-.pc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:44px auto 0}
-.pc-stats div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px 10px;backdrop-filter:blur(4px)}
-.pc-stats b{display:block;font-family:'Young Serif',serif;font-size:2rem;color:#f7c873;line-height:1.1}.pc-stats span{font-size:.86rem;opacity:.9}
-.pc-tick{overflow:hidden;background:#f7c873;color:#062a30;padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.05rem}
-.pc-tick-in{display:inline-flex;gap:28px;animation:pcTick 30s linear infinite}.pc-tick i{font-style:normal;opacity:.6}
-@keyframes pcTick{to{transform:translateX(-50%)}}
 .pc-quiz{max-width:900px;margin:0 auto;display:grid;gap:12px}
 .pc-quiz button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;font-size:1.02rem;font-weight:600;color:var(--dark);background:var(--card);border:2px solid var(--border);border-left:8px solid var(--pc);border-radius:16px;padding:18px 22px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
 .pc-quiz button:hover,.pc-quiz button:focus-visible{transform:translateX(6px);border-color:var(--pc);box-shadow:0 10px 26px rgba(30,45,40,.1)}
@@ -291,39 +264,25 @@
 .pc-grid .pc-rv:nth-child(2){transition-delay:.1s}.pc-grid .pc-rv:nth-child(3){transition-delay:.2s}
 .pc-grid .pc-rv.on:hover{transform:translateY(-8px)}
 @media(max-width:980px){.pc-grid{grid-template-columns:1fr 1fr}.pc-card,.pc-card:nth-child(4),.pc-card:nth-child(5){grid-column:auto}.pc-card:nth-child(5){grid-column:1 / -1;max-width:540px;justify-self:center;width:100%}}
-@media(max-width:700px){.pc-hero{padding:84px 16px 64px}.pc-stats{grid-template-columns:1fr 1fr}.pc-grid{grid-template-columns:1fr}.pc-card:nth-child(5){max-width:none}
+@media(max-width:700px){.pc-grid{grid-template-columns:1fr}.pc-card:nth-child(5){max-width:none}
  .pc-steps{grid-template-columns:1fr;gap:44px}.pc-steps::before{display:none}.pc-quiz button{flex-direction:column;align-items:flex-start;gap:6px;font-size:.95rem}}
-@media(max-width:560px){.pc-hero{padding:70px 16px 34px}.pc-hero .breadcrumb{display:none}.pc-kick{font-size:.68rem;padding:6px 14px;margin-bottom:14px}
- .pc-hero h1{font-size:2.3rem;margin-bottom:10px}.pc-rot{font-size:1.05rem;margin-bottom:10px}.pc-hero .lede{font-size:.94rem;margin-bottom:18px}
- .pc-hero .ph-actions{flex-wrap:nowrap;gap:8px}.btn-gold,.btn-ghostw{padding:12px 14px;font-size:.9rem;flex:1;justify-content:center}.btn-gold svg,.btn-ghostw svg{display:none}
- .pc-stats{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:22px}.pc-stats div{padding:8px 4px;border-radius:12px}.pc-stats b{font-size:1.05rem}.pc-stats span{display:block;font-size:.64rem;line-height:1.25}
- .pc-tick{padding:10px 0;font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){.pc-hero,.pc-blob,.pc-kick,.pc-tick-in,.pc-buy::after,.pc-steps::before,.pc-rot b{animation:none!important}.pc-rv{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.pc-buy::after,.pc-steps::before{animation:none!important}.pc-rv{opacity:1;transform:none;transition:none}}
 html[data-theme="dark"] .pc-one,html[data-theme="dark"] .pc-tags span{background:rgba(255,255,255,.07);color:inherit}
 </style>
 
-<header class="pc-hero">
-  <span class="pc-blob b1" aria-hidden="true"></span><span class="pc-blob b2" aria-hidden="true"></span><span class="pc-blob b3" aria-hidden="true"></span>
-  <div class="pc-hero-in">
+<header class="page-hero">
+  <div class="ph-inner">
     <ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/courses">Courses</a></li><li aria-current="page">Psychology Courses</li></ol>
-    <div class="pc-kick"><svg width="15" height="15"><use href="assets/sprite.svg#i-grad"/></svg> New · Buy now</div>
-    <h1>Learn Psychology.<br><em>Help People.</em></h1>
-    <p class="pc-rot" aria-live="off">Learn how to <b id="pcRot" data-words="help in an emergency|understand the mind|listen like a counsellor|change negative thoughts|support someone in crisis">help in an emergency</b></p>
-    <p class="lede">5 easy-to-follow courses from the MindCare team. Pick a course, message us on WhatsApp, and start learning. No confusing steps.</p>
+    <div class="ph-badge"><svg><use href="assets/sprite.svg#i-grad"/></svg> New: five courses, available to buy now</div>
+    <h1>Psychology <em>Courses</em></h1>
+    <p class="lede">Five courses from the MindCare team, explained in plain language. Psychological First Aid uses all of the World Health Organization (WHO) material. Pick a course, tap Buy, and we'll send you the details on WhatsApp.</p>
     <div class="ph-actions">
-      <a href="#courses" class="btn-gold"><svg><use href="assets/sprite.svg#i-book"/></svg> See the 5 courses</a>
-      <a href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fees%20and%20enrolment%20details." target="_blank" rel="noopener" class="btn-ghostw"><svg><use href="assets/sprite.svg#i-wa"/></svg> Ask about fees</a>
-    </div>
-    <div class="pc-stats">
-      <div><b>5</b><span>courses to choose from</span></div>
-      <div><b>WHO</b><span>material in the PFA course</span></div>
-      <div><b>1 tap</b><span>to buy on WhatsApp</span></div>
-      <div><b>MindCare</b><span>psychologists behind it</span></div>
+      <a href="#courses" class="btn-primary">See the courses</a>
+      <a href="https://wa.me/923272337631?text=Hi%2C%20I%27d%20like%20to%20buy%20a%20psychology%20course%20from%20MindCare%20Services.%20Please%20share%20the%20fees%20and%20enrolment%20details." target="_blank" rel="noopener" class="btn-secondary">Ask about fees →</a>
     </div>
   </div>
 </header>
 
-<div class="pc-tick" aria-hidden="true"><div class="pc-tick-in"><span>Psychological First Aid</span><i>✦</i><span>Crisis Intervention in Psychology</span><i>✦</i><span>Applied Psychology</span><i>✦</i><span>Counselling Psychology</span><i>✦</i><span>Cognitive Behavioral Therapy</span><i>✦</i><span>Psychological First Aid</span><i>✦</i><span>Crisis Intervention in Psychology</span><i>✦</i><span>Applied Psychology</span><i>✦</i><span>Counselling Psychology</span><i>✦</i><span>Cognitive Behavioral Therapy</span><i>✦</i></div></div>
 
 <section>
   <div class="section-inner">
