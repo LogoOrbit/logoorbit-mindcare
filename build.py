@@ -3304,6 +3304,7 @@ In-clinic and home sessions across: {areas}.
 ## Optional
 
 - [Courses]({BASE}/courses): professional training courses.
+- [Psychology Courses]({BASE}/psychology-courses): buy PFA (WHO material), Crisis Intervention, Applied Psychology, Counselling Psychology and CBT courses.
 - [Workshops]({BASE}/workshops): public and professional workshops.
 - [Guides]({BASE}/guides): longer explainers by condition.
 - [Articles]({BASE}/articles): essays by the practice.
@@ -3525,6 +3526,7 @@ def build():
             (f"{BASE}/articles", "articles.html", "0.7"),
             (f"{BASE}/answers", "answers.html", "0.9"),
             (f"{BASE}/courses", "courses.html", "0.9"),
+            (f"{BASE}/psychology-courses", "psychology-courses.html", "0.9"),
             (f"{BASE}/montessori-course", "montessori-course/index.html", "0.9"),
             (f"{BASE}/montessori-course/register", "montessori-course/register.html", "0.8"),
             (f"{BASE}/workshops", "workshops.html", "0.8"),
